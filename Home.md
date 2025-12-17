@@ -18,5 +18,29 @@
 * `DTO`: represent incoming data and data inside the app
 * `Entities`: represent DB data
 
- 
+## Modules configuration
+
+### Providers
+
+Ce que le module crée
+
+Contient :
+* Services
+* Guards
+* Interceptors
+* Pipes
+* Factories
+* Repositories (via TypeOrmModule.forFeature)
+
+> Un provider non exporté est privé au module
+
+### Exports 
+
+Tout ce que d’autres modules peuvent injecter
+
+> Si A exporte B, et B dépend de C, alors A doit exporter C
+
+### Imports 
+
+Ce que le module consomme
 
