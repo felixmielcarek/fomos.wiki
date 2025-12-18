@@ -44,3 +44,32 @@ Tout ce que d’autres modules peuvent injecter
 
 Ce que le module consomme
 
+## Passport
+
+Librairie pour l'authentification.
+
+Ordre d'appels (exemple avec LocalAuthStrategy) :
+
+- 1 Controlleur
+- 2 PassportStrategy injecté dans LocalStrategy (identifié avec LocalAuthGuard dans le décorateur)
+- 3 LocalStrategy.validate
+- 4 AuthService.validateUser
+
+---
+
+- 4 Renvoie un UserDto
+- 3 Renvoie un UserDto
+- 2 PassportStrategy ajoute le UserDto récupéré dans Request.user
+
+---
+
+- 5 Controlleur.login
+- 6 AuthService.login
+
+---
+
+- 6 Renvoie le payload (id+role) encodé dans access_token
+- 5 Renvoie access_token
+
+
+
