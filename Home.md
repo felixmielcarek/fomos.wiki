@@ -1,5 +1,22 @@
 # Development research and documentation
 
+## Development workflow rules
+
+semantic-release : 
+* génère tag automatique selon [Semantic Versioning](https://semver.org/) (vMAJOR.MINOR.PATCH)
+* génère la release
+* génère la release note selon [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
+
+Indications :
+* Déclanchement automatique de la release quand push sur main
+* Déploiement automatique de la dernière release sur le serveur quand publication d'une nouvelle release sur Github
+* Labels sur Issues indique la release cible (mais seulement indicatif !)
+
+Branches :
+* main : code de la dernière release
+* dev : code de la prochaine release
+* features/mafeature : code d'une feature de la prochaine release
+
 ## Environment
 
 * `TypeScript`: typed language above JavaScript
